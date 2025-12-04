@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Entertainment Recommender</title>
+    <link rel="icon" type="image/png" href="/vite.svg" />
+
+    <style>
+      /* === Animated Cyber Gradient === */
+      body {
+        margin: 0;
+        font-family: 'Inter', sans-serif;
+        background: radial-gradient(circle at top left, #0a0f24, #000);
+        background-size: 400% 400%;
+        animation: bgMove 15s infinite alternate ease-in-out;
+        color: white;
+        overflow-x: hidden;
+      }
+      @keyframes bgMove {
+        0% { background-position: 0% 20%; }
+        100% { background-position: 100% 80%; }
+      }
+
+      /* === Neon Text === */
+      .neon-title {
+        font-size: 42px;
+        font-weight: 700;
+        text-shadow: 0 0 8px #00eaff, 0 0 18px #00eaff;
+        color: #8bf6ff;
+        margin: 30px 20px;
+      }
+
+      /* === Glass Card === */
+      .glass-box {
+        width: 60%;
+        max-width: 700px;
+        padding: 25px;
+        margin-left: 20px;
+        border-radius: 18px;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(0, 238, 255, 0.3);
+        background: rgba(0, 20, 40, 0.4);
+        box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+      }
+
+      /* === Text Input === */
+      textarea {
+        width: 100%;
+        min-height: 90px;
+        padding: 14px;
+        border-radius: 10px;
+        font-size: 15px;
+        background: rgba(0, 0, 0, 0.4);
+        color: #bafcff;
+        border: 1px solid rgba(0, 255, 255, 0.4);
+        outline: none;
+      }
+      textarea:focus {
+        border-color: #00eaff;
+        box-shadow: 0 0 10px #00eaff;
+      }
+
+      /* === Futuristic Button === */
+      .btn {
+        margin-top: 15px;
+        padding: 12px 22px;
+        border-radius: 10px;
+        border: none;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        background: linear-gradient(90deg, #00c2ff, #00f6ff);
+        color: black;
+        box-shadow: 0 0 12px #00eaff;
+        transition: all 0.2s ease-in-out;
+      }
+      .btn:hover {
+        transform: translateY(-2px) scale(1.03);
+        box-shadow: 0 0 20px #00eaff;
+      }
+
+      /* === Recommendation Cards === */
+      .rec-card {
+        padding: 20px;
+        background: rgba(0, 0, 0, 0.4);
+        border: 1px solid rgba(0, 255, 255, 0.2);
+        border-radius: 14px;
+        margin-top: 18px;
+        backdrop-filter: blur(10px);
+      }
+      .rec-title {
+        font-size: 20px;
+        font-weight: bold;
+        color: #8bf6ff;
+        margin-bottom: 6px;
+      }
+      .rec-type {
+        font-size: 14px;
+        opacity: 0.8;
+      }
+      .rec-score {
+        font-size: 13px;
+        opacity: 0.6;
+      }
+
+      /* === Scanline Overlay === */
+      .scanlines {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        pointer-events: none;
+        background: repeating-linear-gradient(
+          to bottom,
+          rgba(255, 255, 255, 0.02) 0px,
+          rgba(255, 255, 255, 0.02) 1px,
+          transparent 2px,
+          transparent 4px
+        );
+        opacity: 0.2;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <div class="scanlines"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
